@@ -23,6 +23,19 @@ services:
     volumes:
       - order_data:/var/lib/mysql
 
+  product-db:
+    image: mongo:8.0
+    container_name: product-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: aya
+      MYSQL_ROOT_PASSWORD: ${PRODUCT_DB_ROOT_PASSWORD}
+    volumes:
+      - product_data:/data/db
+
 volumes:
   inventory_data:
   order_data:
+  product_data:
