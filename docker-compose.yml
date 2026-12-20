@@ -4,36 +4,105 @@ services:
     container_name: inventory-mysql
     restart: unless-stopped
     ports:
-      - "3307:3306"
+      - "127.0.0.1:3307:3306"
     environment:
       MYSQL_ROOT_PASSWORD: ${INVENTORY_DB_ROOT_PASSWORD}
       MYSQL_DATABASE: inventory_db
     volumes:
       - inventory_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 15s
 
   order-db:
     image: mysql:8.4.9
     container_name: order-mysql
     restart: unless-stopped
     ports:
-      - "3308:3306"
+      - "127.0.0.1:3308:3306"
     environment:
       MYSQL_ROOT_PASSWORD: ${ORDER_DB_ROOT_PASSWORD}
       MYSQL_DATABASE: order_db
     volumes:
       - order_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 15s
 
   product-db:
     image: mongo:8.0
     container_name: product-mongo
     restart: unless-stopped
     ports:
-      - "27017:27017"
+      - "127.0.0.1:27017:27017"
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${PRODUCT_DB_ROOT_USERNAME}
       MONGO_INITDB_ROOT_PASSWORD: ${PRODUCT_DB_ROOT_PASSWORD}
     volumes:
       - product_data:/data/db
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet -u $$MONGO_INITDB_ROOT_USERNAME -p $$MONGO_INITDB_ROOT_PASSWORD --authenticationDatabase admin --eval 'db.adminCommand({ ping: 1 }).ok' | grep -q 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  inventory-service:
+    build: ../ecom-inventory-service
+    container_name: inventory-service
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8081:8081"
+    environment:
+      DB_HOST: inventory-db
+      DB_PORT: 3306
+      DB_NAME: inventory_db
+      DB_USERNAME: root
+      INVENTORY_DB_ROOT_PASSWORD: ${INVENTORY_DB_ROOT_PASSWORD}
+    depends_on:
+      inventory-db:
+        condition: service_healthy
+
+  product-service:
+    build: ../ecom-product-service
+    container_name: product-service
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8082:8082"
+    environment:
+      MONGO_HOST: product-db
+      MONGO_PORT: 27017
+      MONGO_DB: ${MONGO_DB}
+      MONGO_USERNAME: ${MONGO_USERNAME}
+      MONGO_PASSWORD: ${MONGO_PASSWORD}
+    depends_on:
+      product-db:
+        condition: service_healthy
+
+  order-service:
+    build: ../ecom-order-service
+    container_name: order-service
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      DB_HOST: order-db
+      DB_PORT: 3306
+      DB_NAME: order_db
+      DB_USERNAME: root
+      ORDER_DB_ROOT_PASSWORD : ${ORDER_DB_ROOT_PASSWORD}
+      INVENTORY_URL: http://inventory-service:8081
+    depends_on:
+      order-db:
+        condition: service_healthy
+      inventory-service:
+        condition: service_started
 
 volumes:
   inventory_data:
