@@ -77,6 +77,9 @@ services:
       DB_NAME: inventory_db
       DB_USERNAME: root
       INVENTORY_DB_ROOT_PASSWORD: ${INVENTORY_DB_ROOT_PASSWORD}
+      KEYCLOAK_ISSUER_URI: http://localhost:8180/realms/ecom
+      KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/ecom/protocol/openid-connect/certs
+
     depends_on:
       inventory-db:
         condition: service_healthy
@@ -93,6 +96,9 @@ services:
       MONGO_DB: ${MONGO_DB}
       MONGO_USERNAME: ${MONGO_USERNAME}
       MONGO_PASSWORD: ${MONGO_PASSWORD}
+      KEYCLOAK_ISSUER_URI: http://localhost:8180/realms/ecom
+      KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/ecom/protocol/openid-connect/certs
+
     depends_on:
       product-db:
         condition: service_healthy
@@ -110,6 +116,9 @@ services:
       DB_USERNAME: root
       ORDER_DB_ROOT_PASSWORD: ${ORDER_DB_ROOT_PASSWORD}
       INVENTORY_URL: http://inventory-service:8081
+      KEYCLOAK_ISSUER_URI: http://localhost:8180/realms/ecom
+      KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/ecom/protocol/openid-connect/certs
+
     depends_on:
       order-db:
         condition: service_healthy

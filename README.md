@@ -79,3 +79,65 @@ curl -X POST http://localhost:8080/order \
   -H "Content-Type: application/json" \
   -d '{"skuCode": "CLAV-001", "quantity": 3}'
 ```
+
+## Authentification et autorisation (Keycloak)
+
+Les 3 microservices fonctionnent en **OAuth2 Resource Server** sans état (*stateless*) et valident les JWT émis par le realm `ecom` de Keycloak (`26.1`). Le realm et les utilisateurs de test sont importés automatiquement au démarrage via `keycloak/ecom-realm.json` (`--import-realm`).
+
+### Flux d'authentification et d'autorisation
+
+```mermaid
+sequenceDiagram
+    participant Client as Client (Bruno)
+    participant KC as Keycloak (:8180)
+    participant Order as order-service (:8080)
+    participant Inv as inventory-service (:8081)
+
+    Client->>KC: POST /realms/ecom/protocol/openid-connect/token
+    KC-->>Client: JWT signé (iss=http://localhost:8180/realms/ecom)
+    Client->>Order: POST /order (Authorization: Bearer JWT)
+    Order->>KC: Récupération JWKS (http://keycloak:8080/.../certs)
+    Order->>Order: Vérification signature, iss, exp et ROLE_user
+    Order->>Inv: GET/POST /inventory (token relay Bearer JWT)
+    Inv->>Inv: Vérification JWT et rôle (user ou admin)
+    Inv-->>Order: Stock mis à jour
+    Order-->>Client: 201 Created (status: PLACED)
+```
+
+### Obtenir un jeton d'accès (développement)
+
+Envoie une requête `POST` en `application/x-www-form-urlencoded` vers :
+
+```text
+http://127.0.0.1:8180/realms/ecom/protocol/openid-connect/token
+```
+
+Paramètres du corps :
+
+| Clé | Valeur |
+| :--- | :--- |
+| `grant_type` | `password` |
+| `client_id` | `ecom-client` (client public, sans secret) |
+| `username` | `alice` ou `aya` |
+| `password` | Mot de passe défini dans `keycloak/ecom-realm.json` |
+
+Ajoute ensuite le champ `access_token` reçu dans l'en-tête HTTP des requêtes vers les APIs :
+
+```text
+Authorization: Bearer <access_token>
+```
+
+> **Note :** `Direct access grants` (`grant_type=password`) est activé uniquement pour faciliter les tests locaux. En production, une application cliente utilise **Authorization Code + PKCE**.
+
+### Utilisateurs de test
+
+| Utilisateur | Rôles realm | Accès autorisés |
+| :--- | :--- | :--- |
+| `alice` | `user` | Lecture (`GET`) sur `products` et `inventory`, création de commande (`POST /order`) |
+| `aya` | `admin` | Gestion complète du catalogue (`POST`, `PUT`, `DELETE /products`) et lecture |
+
+### Décision d'architecture : token relay
+
+Lorsqu'un utilisateur passe une commande sur `POST /order`, `order-service` relaie le JWT reçu vers `inventory-service` via un intercepteur `RestClient` (*token relay*). Ce choix implique d'autoriser temporairement les rôles `user` et `admin` en écriture sur `/inventory`, ce qui permet aussi à un `user` de modifier le stock directement.
+
+L'évolution prévue consiste à attribuer à `order-service` sa propre identité machine (`client_credentials`) avec un rôle limité à la décrémentation, puis à découpler la mise à jour du stock par événement asynchrone.
