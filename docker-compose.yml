@@ -11,7 +11,11 @@ services:
     volumes:
       - inventory_data:/var/lib/mysql
     healthcheck:
-      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      test:
+        [
+          "CMD-SHELL",
+          "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent",
+        ]
       interval: 5s
       timeout: 5s
       retries: 20
@@ -29,7 +33,11 @@ services:
     volumes:
       - order_data:/var/lib/mysql
     healthcheck:
-      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      test:
+        [
+          "CMD-SHELL",
+          "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent",
+        ]
       interval: 5s
       timeout: 5s
       retries: 20
@@ -47,7 +55,11 @@ services:
     volumes:
       - product_data:/data/db
     healthcheck:
-      test: ["CMD-SHELL", "mongosh --quiet -u $$MONGO_INITDB_ROOT_USERNAME -p $$MONGO_INITDB_ROOT_PASSWORD --authenticationDatabase admin --eval 'db.adminCommand({ ping: 1 }).ok' | grep -q 1"]
+      test:
+        [
+          "CMD-SHELL",
+          "mongosh --quiet -u $$MONGO_INITDB_ROOT_USERNAME -p $$MONGO_INITDB_ROOT_PASSWORD --authenticationDatabase admin --eval 'db.adminCommand({ ping: 1 }).ok' | grep -q 1",
+        ]
       interval: 5s
       timeout: 5s
       retries: 20
@@ -96,7 +108,7 @@ services:
       DB_PORT: 3306
       DB_NAME: order_db
       DB_USERNAME: root
-      ORDER_DB_ROOT_PASSWORD : ${ORDER_DB_ROOT_PASSWORD}
+      ORDER_DB_ROOT_PASSWORD: ${ORDER_DB_ROOT_PASSWORD}
       INVENTORY_URL: http://inventory-service:8081
     depends_on:
       order-db:
@@ -104,7 +116,25 @@ services:
       inventory-service:
         condition: service_started
 
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.1
+    container_name: keycloak
+    restart: unless-stopped
+    command: start-dev --import-realm
+    ports:
+      - "8180:8080"
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KC_BOOTSTRAP_ADMIN_USERNAME}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_BOOTSTRAP_ADMIN_PASSWORD}
+      KC_HOSTNAME: http://localhost:8180
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+    volumes:
+      - keycloak_data:/opt/keycloak/data
+      - ./keycloak/ecom-realm.json:/opt/keycloak/data/import/ecom-realm.json:ro
+
+
 volumes:
   inventory_data:
   order_data:
   product_data:
+  keycloak_data:
