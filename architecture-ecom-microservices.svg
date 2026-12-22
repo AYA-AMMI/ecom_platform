@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1720 1070" width="1720" height="1070" font-family="DejaVu Sans, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <marker id="aBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="aOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+    <marker id="aPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="aGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+  </defs>
+
+  <rect width="1720" height="1070" fill="#fafbfc"/>
+  <text x="860" y="40" text-anchor="middle" font-size="26" font-weight="bold" fill="#0f172a">Plateforme e-commerce en microservices : architecture</text>
+  <text x="860" y="64" text-anchor="middle" font-size="14" fill="#64748b">Spring Boot 4 · Java 21 · Keycloak · RabbitMQ · MySQL · MongoDB · Docker Compose</text>
+
+  <g transform="translate(0,70)">
+    <!-- Docker Compose boundary -->
+    <rect x="200" y="15" width="1500" height="880" rx="18" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="10 6"/>
+    <text x="220" y="42" font-size="14" font-weight="bold" fill="#64748b">Docker Compose · réseau interne</text>
+
+    <!-- Client -->
+    <rect x="15" y="160" width="165" height="110" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+    <text x="97" y="205" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a">Client</text>
+    <text x="97" y="228" text-anchor="middle" font-size="13" fill="#475569">Bruno / Front</text>
+    <text x="97" y="248" text-anchor="middle" font-size="12" fill="#64748b">(API REST)</text>
+
+    <!-- Keycloak -->
+    <rect x="1200" y="40" width="320" height="110" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="1360" y="75" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a">Keycloak 26.1 · :8180</text>
+    <text x="1360" y="100" text-anchor="middle" font-size="13" fill="#475569">Realm ecom · rôles user / admin</text>
+    <text x="1360" y="122" text-anchor="middle" font-size="12" fill="#6d28d9">Authentifie et émet les JWT signés</text>
+
+    <!-- Token path -->
+    <path d="M97 160 V95 H1198" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#aPurple)"/>
+    <text x="640" y="84" text-anchor="middle" font-size="13" fill="#6d28d9" font-weight="bold">① Login OIDC → JWT</text>
+
+    <!-- Resource servers group -->
+    <rect x="225" y="255" width="1080" height="185" rx="14" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="378" y="274" font-size="12" fill="#6d28d9" font-weight="bold">Resource Servers OAuth2 · validation JWT</text>
+    <text x="378" y="431" font-size="11" fill="#6d28d9">signature · émetteur · expiration · rôles</text>
+
+    <!-- REST bus -->
+    <path d="M180 215 H1160" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+    <path d="M360 215 V298" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#aBlue)"/>
+    <path d="M740 215 V298" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#aBlue)"/>
+    <path d="M1160 215 V298" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#aBlue)"/>
+    <text x="550" y="203" text-anchor="middle" font-size="13" fill="#1d4ed8" font-weight="bold">② requêtes REST + Bearer JWT</text>
+
+    <!-- JWKS -->
+    <path d="M1360 150 V355 H1307" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#aPurple)"/>
+    <text x="1372" y="236" font-size="12" fill="#6d28d9">JWKS</text>
+    <text x="1372" y="252" font-size="12" fill="#6d28d9">(clés publiques)</text>
+
+    <!-- Services -->
+    <rect x="240" y="300" width="240" height="110" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="360" y="336" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a">product-service</text>
+    <text x="360" y="359" text-anchor="middle" font-size="13" fill="#475569">:8082 · Spring Boot</text>
+    <text x="360" y="381" text-anchor="middle" font-size="12" fill="#1e40af">Catalogue produits (CRUD)</text>
+
+    <rect x="620" y="300" width="240" height="110" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="740" y="336" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a">order-service</text>
+    <text x="740" y="359" text-anchor="middle" font-size="13" fill="#475569">:8080 · Spring Boot</text>
+    <text x="740" y="381" text-anchor="middle" font-size="12" fill="#1e40af">Commandes PLACED / REJECTED</text>
+
+    <rect x="1040" y="300" width="240" height="110" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="1160" y="336" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a">inventory-service</text>
+    <text x="1160" y="359" text-anchor="middle" font-size="13" fill="#475569">:8081 · Spring Boot</text>
+    <text x="1160" y="381" text-anchor="middle" font-size="12" fill="#1e40af">Stock + consommateur d'événements</text>
+
+    <rect x="1420" y="300" width="240" height="110" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="1540" y="336" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a">notification-service</text>
+    <text x="1540" y="359" text-anchor="middle" font-size="13" fill="#475569">Spring Boot · sans port exposé</text>
+    <text x="1540" y="381" text-anchor="middle" font-size="12" fill="#1e40af">Notifications (consommateur)</text>
+
+    <!-- Sync call order -> inventory -->
+    <path d="M860 355 H1038" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#aBlue)"/>
+    <text x="950" y="340" text-anchor="middle" font-size="12" fill="#1d4ed8" font-weight="bold">③ GET /inventory/{sku}</text>
+    <text x="950" y="378" text-anchor="middle" font-size="11" fill="#1d4ed8">synchrone, JWT relayé</text>
+
+    <!-- DB links -->
+    <path d="M360 410 V518" fill="none" stroke="#16a34a" stroke-width="2.5" marker-end="url(#aGreen)"/>
+    <path d="M705 410 V518" fill="none" stroke="#16a34a" stroke-width="2.5" marker-end="url(#aGreen)"/>
+    <path d="M1160 410 V518" fill="none" stroke="#16a34a" stroke-width="2.5" marker-end="url(#aGreen)"/>
+    <text x="372" y="470" font-size="11" fill="#15803d">Spring Data MongoDB</text>
+    <text x="717" y="470" font-size="11" fill="#15803d">Spring Data JPA</text>
+    <text x="1172" y="470" font-size="11" fill="#15803d">Spring Data JPA</text>
+
+    <!-- Databases -->
+    <rect x="265" y="520" width="190" height="90" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="360" y="556" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">MongoDB 8.0</text>
+    <text x="360" y="578" text-anchor="middle" font-size="12" fill="#475569">base produits</text>
+    <text x="360" y="596" text-anchor="middle" font-size="11" fill="#64748b">volume persistant</text>
+
+    <rect x="620" y="520" width="170" height="90" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="705" y="556" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">MySQL 8.4</text>
+    <text x="705" y="578" text-anchor="middle" font-size="12" fill="#475569">order_db</text>
+    <text x="705" y="596" text-anchor="middle" font-size="11" fill="#64748b">volume persistant</text>
+
+    <rect x="1075" y="520" width="170" height="90" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="1160" y="556" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">MySQL 8.4</text>
+    <text x="1160" y="578" text-anchor="middle" font-size="12" fill="#475569">inventory_db</text>
+    <text x="1160" y="596" text-anchor="middle" font-size="11" fill="#64748b">volume persistant</text>
+
+    <!-- RabbitMQ -->
+    <rect x="620" y="700" width="580" height="150" rx="14" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+    <rect x="650" y="750" width="230" height="80" rx="10" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>
+    <text x="765" y="785" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">Exchange order.events</text>
+    <text x="765" y="806" text-anchor="middle" font-size="12" fill="#475569">topic · durable</text>
+    <rect x="940" y="742" width="230" height="40" rx="8" fill="#ffffff" stroke="#ea580c" stroke-width="1.5"/>
+    <text x="1055" y="767" text-anchor="middle" font-size="13" fill="#0f172a">order.placed.inventory</text>
+    <rect x="940" y="800" width="230" height="40" rx="8" fill="#ffffff" stroke="#ea580c" stroke-width="1.5"/>
+    <text x="1055" y="825" text-anchor="middle" font-size="13" fill="#0f172a">order.placed.notification</text>
+    <path d="M880 772 L938 763" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#aOrange)"/>
+    <path d="M880 808 L938 820" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#aOrange)"/>
+    <text x="910" y="872" text-anchor="middle" font-size="13" fill="#c2410c" font-weight="bold">RabbitMQ 4.0 (AMQP :5672 · console :15672) · volume persistant</text>
+
+    <!-- Publish -->
+    <path d="M830 410 V748" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="8 5" marker-end="url(#aOrange)"/>
+    <text x="842" y="640" font-size="12" fill="#c2410c" font-weight="bold">④ publie OrderPlacedEvent</text>
+    <text x="842" y="656" font-size="11" fill="#c2410c">routing key order.placed</text>
+
+    <!-- Consume inventory -->
+    <path d="M1170 762 H1265 V412" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="8 5" marker-end="url(#aOrange)"/>
+    <text x="1277" y="560" font-size="12" fill="#c2410c" font-weight="bold">⑤ consomme order.placed.inventory</text>
+    <text x="1277" y="576" font-size="11" fill="#c2410c">décrémente le stock</text>
+
+    <!-- Consume notification -->
+    <path d="M1170 820 H1540 V412" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="8 5" marker-end="url(#aOrange)"/>
+    <text x="1355" y="810" text-anchor="middle" font-size="12" fill="#c2410c" font-weight="bold">⑥ consomme order.placed.notification</text>
+
+    <!-- Legend -->
+    <path d="M220 925 H262" stroke="#2563eb" stroke-width="3"/>
+    <text x="272" y="930" font-size="13" fill="#334155">HTTP synchrone (REST)</text>
+    <path d="M500 925 H542" stroke="#ea580c" stroke-width="3" stroke-dasharray="8 5"/>
+    <text x="552" y="930" font-size="13" fill="#334155">Événements asynchrones (AMQP)</text>
+    <path d="M860 925 H902" stroke="#7c3aed" stroke-width="3" stroke-dasharray="7 5"/>
+    <text x="912" y="930" font-size="13" fill="#334155">Sécurité OAuth2 / OIDC</text>
+    <path d="M1130 925 H1172" stroke="#16a34a" stroke-width="3"/>
+    <text x="1182" y="930" font-size="13" fill="#334155">Accès base de données</text>
+
+    <text x="860" y="968" text-anchor="middle" font-size="13" fill="#64748b">4 services (4 dépôts) + ecom_platform (docker-compose, realm Keycloak) · Tests : JUnit 5 + Testcontainers · CI : GitHub Actions (mvn verify)</text>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpiNGRhMDM5Mi03ZDYzLTRmZDAtODM4Ni05Y2ZmYjU1ZTFhNTgAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaEGrwkSjntGZP7OnMZmpih0AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpiN2E1NGY5Yi1lNjg4LTQxNTUtYmFjYS1jYWEzOGFmMmI5MGRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoJ1ciMeGXgRIMnxBL1XtAsQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggKasyxX5kYXVP8alcWwRWXWWSc2eEYAmNVAAqsVZYARGkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaCPOJzuDSjf6F31x3m60Uz4AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIMGo02usEJmqGUbQwYp3/BWrpu97s6maRRCJlyBnmfUjZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSxVZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmI0ZGEwMzkyLTdkNjMtNGZkMC04Mzg2LTljZmZiNTVlMWE1OC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjNjNWNkYWI3LWE0MDctNGM1Zi1iOTA3LWE3NzYzN2Q4YjZmN3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCApqzLFfmRhdU/xqVxbBFZdZZJzZ4RgCY1UACqxVlgBEaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggcOy/+SNqYUZDLCZCRb1JANrXNjJe0ZJzC4EugZc29FaiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgguOi/8orWlWEiIQSBR40U2BsZXxhYvFk2ARZxN0HlyCB0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQFvdO4wMr0Y89yUwCcG37UQQerj4hvk+yTiBeSlY+S4PTZFc8XVQof9bxxBA9IWtQ/WoQvyMJztHn5WU4rgFBQU=</c2pa:manifest></metadata></svg>
