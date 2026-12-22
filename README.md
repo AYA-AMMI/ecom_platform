@@ -3,7 +3,7 @@
 Plateforme e-commerce composée de 3 microservices Spring Boot (Java 21) isolés selon le principe _une base par service_.
 
 ## Architecture
-![Architecture](docs/architecture.png)
+![Architecture](./architecture.svg)
 
 ## Prérequis et structure de dossiers
 
