@@ -79,9 +79,16 @@ services:
       INVENTORY_DB_ROOT_PASSWORD: ${INVENTORY_DB_ROOT_PASSWORD}
       KEYCLOAK_ISSUER_URI: http://localhost:8180/realms/ecom
       KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/ecom/protocol/openid-connect/certs
+      SPRING_AMQP_RABBITMQ_HOST: rabbitmq
+      SPRING_AMQP_RABBITMQ_PORT: 5672
+      SPRING_AMQP_RABBITMQ_USERNAME: ${RABBITMQ_DEFAULT_USER}
+      SPRING_AMQP_RABBITMQ_PASSWORD: ${RABBITMQ_DEFAULT_PASS}
+
 
     depends_on:
       inventory-db:
+        condition: service_healthy
+      rabbitmq:
         condition: service_healthy
 
   product-service:
@@ -118,12 +125,19 @@ services:
       INVENTORY_URL: http://inventory-service:8081
       KEYCLOAK_ISSUER_URI: http://localhost:8180/realms/ecom
       KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/ecom/protocol/openid-connect/certs
+      SPRING_AMQP_RABBITMQ_HOST: rabbitmq
+      SPRING_AMQP_RABBITMQ_PORT: 5672
+      SPRING_AMQP_RABBITMQ_USERNAME: ${RABBITMQ_DEFAULT_USER}
+      SPRING_AMQP_RABBITMQ_PASSWORD: ${RABBITMQ_DEFAULT_PASS}
+
 
     depends_on:
       order-db:
         condition: service_healthy
       inventory-service:
         condition: service_started
+      rabbitmq:
+        condition: service_healthy
 
   keycloak:
     image: quay.io/keycloak/keycloak:26.1
@@ -141,9 +155,42 @@ services:
       - keycloak_data:/opt/keycloak/data
       - ./keycloak/ecom-realm.json:/opt/keycloak/data/import/ecom-realm.json:ro
 
+  rabbitmq:
+    image: rabbitmq:4.0-management-alpine
+    container_name: rabbitmq
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS}
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  notification-service:
+    build: ../ecom-notification-service
+    container_name: notification-service
+    restart: unless-stopped
+    environment:
+      SPRING_AMQP_RABBITMQ_HOST: rabbitmq
+      SPRING_AMQP_RABBITMQ_PORT: 5672
+      SPRING_AMQP_RABBITMQ_USERNAME: ${RABBITMQ_DEFAULT_USER}
+      SPRING_AMQP_RABBITMQ_PASSWORD: ${RABBITMQ_DEFAULT_PASS}
+
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
 
 volumes:
   inventory_data:
   order_data:
   product_data:
   keycloak_data:
+  rabbitmq_data:
