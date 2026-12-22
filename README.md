@@ -3,17 +3,7 @@
 Plateforme e-commerce composée de 3 microservices Spring Boot (Java 21) isolés selon le principe _une base par service_.
 
 ## Architecture
-
-```mermaid
-flowchart LR
-    Client[Client / Bruno] --> Order[order-service :8080]
-    Client --> Product[product-service :8082]
-    Client --> Inventory[inventory-service :8081]
-    Order -->|HTTP skuCode| Inventory
-    Order --> OrderDB[(order-db MySQL 8.4)]
-    Inventory --> InventoryDB[(inventory-db MySQL 8.4)]
-    Product --> ProductDB[(product-db MongoDB 8.0)]
-```
+![Architecture](docs/architecture.png)
 
 ## Prérequis et structure de dossiers
 
